@@ -27,7 +27,7 @@ def main(folder):
             for label, names in [("Появились", now-before), ("Исчезли", before-now)]:
                 if names:
                     rows.append(label + ": " + ", ".join(sorted(names)))
-            write("\n".join(rows) or "Без изменений.")
+            write("\n".join(rows) or "Ничего не изменилось.")
         else:
             write(f"Первая проверка. Файлов в папке: {len(now)}.")
         STATE.write_text(json.dumps(sorted(now), ensure_ascii=False), encoding="utf-8")
